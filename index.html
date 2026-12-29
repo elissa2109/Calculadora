@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Crochet - Costos y Precios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🧶 Calculadora de Crochet</h1>
+        <p>Calcula el costo real y el precio ideal de venta para tus tejidos</p>
+    </header>
+
+    <div class="grid-layout">
+        <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+        <div>
+            <!-- Datos del Proyecto -->
+            <div class="card">
+                <h2>1. Datos del Proyecto</h2>
+                <div class="form-group">
+                    <label for="nombreProyecto">Nombre del proyecto</label>
+                    <input type="text" id="nombreProyecto" placeholder="Ej: Osito amigurumi, Bolsa granny...">
+                </div>
+            </div>
+
+            <!-- Materiales (Estambres) -->
+            <div class="card">
+                <h2>2. Estambres / Hilazas</h2>
+                <p class="helper-text" style="margin-bottom: 12px;">Ingresa cuánto cuesta la madeja, cuántos gramos trae y cuántos usaste en este proyecto.</p>
+                
+                <div id="listaEstambres">
+                    <!-- Fila inicial -->
+                    <div class="estambre-row">
+                        <div class="full-mobile">
+                            <label>Color / Tipo</label>
+                            <input type="text" class="est-nombre" placeholder="Ej: Hilaza vino">
+                        </div>
+                        <div>
+                            <label>Precio ($)</label>
+                            <input type="number" class="est-precio" placeholder="0" min="0" step="any">
+                        </div>
+                        <div>
+                            <label>Gramos Totales</label>
+                            <input type="number" class="est-total-g" placeholder="100" min="1" step="any">
+                        </div>
+                        <div>
+                            <label>Gramos Usados</label>
+                            <input type="number" class="est-usados-g" placeholder="0" min="0" step="any">
+                        </div>
+                        <button type="button" class="btn btn-remove" onclick="eliminarFila(this)" title="Eliminar">✕</button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-add" onclick="agregarEstambre()">+ Agregar otro color / estambre</button>
+            </div>
+
+            <!-- Extras e Insumos -->
+            <div class="card">
+                <h2>3. Accesorios, Relleno y Empaque</h2>
+                <div class="two-cols">
+                    <div class="form-group">
+                        <label for="relleno">Relleno ($)</label>
+                        <input type="number" id="relleno" placeholder="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="ojos">Ojos de seguridad / Nariz ($)</label>
+                        <input type="number" id="ojos" placeholder="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="accesorios">Botones, cierres, argollas ($)</label>
+                        <input type="number" id="accesorios" placeholder="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="empaque">Empaque, etiquetas, moños ($)</label>
+                        <input type="number" id="empaque" placeholder="0" min="0" step="any">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mano de Obra y Gastos Indirectos -->
+            <div class="card">
+                <h2>4. Tu Tiempo y Gastos</h2>
+                <div class="two-cols">
+                    <div class="form-group">
+                        <label for="horas">Horas trabajadas</label>
+                        <input type="number" id="horas" placeholder="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="pagoHora">Pago por hora ($)</label>
+                        <input type="number" id="pagoHora" placeholder="Ej: 40" min="0" step="any">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="indirectos">Gastos indirectos (Luz, desgaste de ganchos, envíos) ($)</label>
+                    <input type="number" id="indirectos" placeholder="Ej: 15" min="0" step="any">
+                </div>
+            </div>
+
+            <!-- Porcentaje de Ganancia -->
+            <div class="card">
+                <h2>5. Ganancia del Negocio</h2>
+                <div class="form-group">
+                    <label for="gananciaPorcentaje">Porcentaje de ganancia extra (%)</label>
+                    <input type="number" id="gananciaPorcentaje" value="30" min="0" step="any">
+                    <p class="helper-text">Recomendado: entre 20% y 50% para que tu marca crezca además de tu sueldo por hora.</p>
+                </div>
+                <button type="button" class="btn btn-calcular" onclick="calcularTodo()">Calcular Precio Final</button>
+                <button type="button" class="btn btn-limpiar" onclick="limpiarFormulario()">Limpiar todo</button>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: RESUMEN -->
+        <div>
+            <div class="card resumen-sticky">
+                <h2>Resumen de Costos</h2>
+                <p id="resNombre" style="font-weight: bold; color: var(--vino-oscuro); margin-bottom: 10px;">Proyecto sin nombre</p>
+
+                <div class="resumen-item">
+                    <span>Total Estambres:</span>
+                    <strong id="resEstambres">$0.00</strong>
+                </div>
+                <div class="resumen-item">
+                    <span>Accesorios y Empaque:</span>
+                    <strong id="resExtras">$0.00</strong>
+                </div>
+                <div class="resumen-item">
+                    <span>Mano de Obra:</span>
+                    <strong id="resManoObra">$0.00</strong>
+                </div>
+                <div class="resumen-item">
+                    <span>Gastos Indirectos:</span>
+                    <strong id="resIndirectos">$0.00</strong>
+                </div>
+                <div class="resumen-item" style="border-top: 2px solid var(--vino-medio); margin-top: 5px; padding-top: 10px;">
+                    <span>Costo Base (Inversión):</span>
+                    <strong id="resCostoBase">$0.00</strong>
+                </div>
+                <div class="resumen-item">
+                    <span>Ganancia del negocio:</span>
+                    <strong id="resGanancia">$0.00</strong>
+                </div>
+
+                <div class="resumen-total">
+                    <div class="label">Precio Sugerido de Venta</div>
+                    <div class="precio" id="resPrecioFinal">$0.00</div>
+                    <p class="helper-text">Este precio cubre tus materiales, tu tiempo y te deja ganancia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+

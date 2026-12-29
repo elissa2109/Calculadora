@@ -1,0 +1,235 @@
+/* Variables de colores (Vinos, rositas y crema) */
+:root {
+    --vino-oscuro: #5E1B28;
+    --vino-medio: #8C2D41;
+    --rosa-palo: #D48C9C;
+    --rosa-claro: #F4DCE1;
+    --fondo-crema: #FDF8F9;
+    --blanco: #FFFFFF;
+    --texto: #3D1A21;
+    --borde: #E6C5CC;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--fondo-crema);
+    color: var(--texto);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--vino-oscuro), var(--vino-medio));
+    color: var(--blanco);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(94, 27, 40, 0.2);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--rosa-claro);
+    font-size: 1rem;
+}
+
+/* Diseño responsivo de dos columnas en compu, una en celular */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+@media (min-width: 768px) {
+    .grid-layout {
+        grid-template-columns: 1.5fr 1fr;
+    }
+}
+
+.card {
+    background: var(--blanco);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--borde);
+    box-shadow: 0 4px 10px rgba(140, 45, 65, 0.05);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    color: var(--vino-oscuro);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--rosa-claro);
+    padding-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: var(--vino-medio);
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--texto);
+    background-color: #FFFBFD;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--vino-medio);
+    box-shadow: 0 0 0 3px var(--rosa-claro);
+}
+
+/* Fila de estambres dinámica */
+.estambre-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: end;
+}
+
+@media (max-width: 600px) {
+    .estambre-row {
+        grid-template-columns: 1fr 1fr;
+        background: var(--fondo-crema);
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--borde);
+    }
+    .estambre-row .full-mobile {
+        grid-column: span 2;
+    }
+}
+
+.btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-add {
+    background-color: var(--rosa-claro);
+    color: var(--vino-oscuro);
+    width: 100%;
+    margin-top: 5px;
+}
+
+.btn-add:hover {
+    background-color: var(--rosa-palo);
+    color: var(--blanco);
+}
+
+.btn-remove {
+    background-color: #FDE8E8;
+    color: #C81E1E;
+    padding: 10px 12px;
+}
+
+.btn-remove:hover {
+    background-color: #FBD5D5;
+}
+
+.btn-calcular {
+    background-color: var(--vino-oscuro);
+    color: var(--blanco);
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(94, 27, 40, 0.3);
+}
+
+.btn-calcular:hover {
+    background-color: var(--vino-medio);
+}
+
+.btn-limpiar {
+    background-color: transparent;
+    color: var(--vino-medio);
+    border: 1px solid var(--rosa-palo);
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Sección de resultados fija en compu */
+.resumen-sticky {
+    position: sticky;
+    top: 20px;
+}
+
+.resumen-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--borde);
+    font-size: 0.95rem;
+}
+
+.resumen-total {
+    background-color: var(--rosa-claro);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.resumen-total .label {
+    font-size: 0.9rem;
+    color: var(--vino-oscuro);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resumen-total .precio {
+    font-size: 2.2rem;
+    color: var(--vino-oscuro);
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+.helper-text {
+    font-size: 0.8rem;
+    color: #7A4B55;
+    margin-top: 3px;
+}
+
+.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
